@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@import "katex/dist/katex.min.css";
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(124, 111, 255, 0.4) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(124, 111, 255, 0.35);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(124, 111, 255, 0.55);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #05060b;
+  color: #e8e9f3;
+  overflow-x: hidden;
+}
+
+/* Hide native cursor on devices with a mouse, keep it on touch */
+@media (hover: hover) and (pointer: fine) {
+  .pixel-cursor-active,
+  .pixel-cursor-active a,
+  .pixel-cursor-active button {
+    cursor: none;
+  }
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.glass-strong {
+  background: rgba(13, 18, 32, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #7c6fff 0%, #5eead4 50%, #f472b6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.shimmer-text {
+  background: linear-gradient(
+    90deg,
+    rgba(232, 233, 243, 0.4) 0%,
+    rgba(232, 233, 243, 1) 50%,
+    rgba(232, 233, 243, 0.4) 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 2.5s linear infinite;
+}
+
+/* Focus visibility for accessibility (WCAG AA) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #7c6fff;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Markdown / code block polish inside chat */
+.prose-pixel pre {
+  background: #0a0e1a !important;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+}
+.prose-pixel code {
+  font-family: var(--font-mono);
+}
+.prose-pixel table {
+  display: table;
+  width: 100%;
+}
+.prose-pixel a {
+  color: #5eead4;
+}
+
+.mermaid-container svg {
+  max-width: 100%;
+  height: auto;
+}
